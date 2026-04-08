@@ -1,0 +1,311 @@
+.editor-container {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-card);
+  position: relative;
+
+  .code-mirror-editor {
+    height: 100%;
+    
+    .cm-editor {
+      height: 100%;
+      font-variant-ligatures: contextual;
+      
+      &.cm-focused {
+        outline: none;
+      }
+    }
+    
+    .cm-scroller {
+      overflow: auto;
+      font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', 'Monaco', monospace;
+      line-height: 1.7;
+      
+      &::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      
+      &::-webkit-scrollbar-thumb {
+        background: var(--text-disabled);
+        border-radius: 5px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+        
+        &:hover {
+          background: var(--text-tertiary);
+          background-clip: padding-box;
+        }
+      }
+    }
+    
+    .cm-content {
+      padding: 20px 0;
+      caret-color: var(--primary-color);
+    }
+    
+    .cm-line {
+      padding: 2px 24px;
+      
+      &::selection,
+      & *::selection {
+        background: rgba(37, 99, 235, 0.2);
+      }
+    }
+    
+    .cm-gutters {
+      border-right: 1px solid var(--border-color-light);
+      background: var(--bg-secondary);
+      padding-right: 4px;
+    }
+    
+    .cm-lineNumbers {
+      .cm-gutterElement {
+        padding: 0 12px 0 16px;
+        min-width: 48px;
+        color: var(--text-disabled);
+        font-size: 12px;
+        font-weight: 450;
+        transition: color 0.15s;
+      }
+    }
+    
+    .cm-gutter-lint {
+      width: 0;
+    }
+    
+    .cm-activeLineGutter {
+      background: var(--bg-hover);
+      
+      .cm-gutterElement {
+        color: var(--text-secondary);
+      }
+    }
+    
+    .cm-activeLine {
+      background: var(--bg-hover);
+      border-left: 2px solid var(--primary-color);
+      margin-left: -2px;
+    }
+    
+    // 光标样式
+    .cm-cursor {
+      border-left-width: 2px;
+      border-left-color: var(--primary-color);
+    }
+    
+    // 选择高亮
+    .cm-selectionBackground {
+      background: rgba(37, 99, 235, 0.15) !important;
+    }
+    
+    // 匹配括号
+    .cm-matchingBracket {
+      background: rgba(37, 99, 235, 0.2);
+      outline: 1px solid var(--primary-color);
+      border-radius: 2px;
+    }
+    
+    // 折叠指示器
+    .cm-foldGutter {
+      .cm-gutterElement {
+        padding: 0 4px;
+        cursor: pointer;
+        opacity: 0.5;
+        transition: opacity 0.15s;
+        
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+    
+    // 搜索高亮
+    .cm-searchMatch {
+      background: rgba(245, 158, 11, 0.3);
+      border-radius: 2px;
+      
+      &.cm-searchMatch-selected {
+        background: rgba(245, 158, 11, 0.5);
+        outline: 1px solid var(--warning-color);
+      }
+    }
+  }
+}
+
+// Markdown 语法高亮 - 亮色主题
+[data-theme="light"] {
+  .editor-container {
+    // 标题 - 渐变蓝色
+    .cm-header-1 { 
+      color: #1e40af; 
+      font-weight: 700; 
+      font-size: 1.6em;
+      line-height: 1.4;
+    }
+    .cm-header-2 { 
+      color: #1e3a8a; 
+      font-weight: 600; 
+      font-size: 1.4em;
+      line-height: 1.4;
+    }
+    .cm-header-3 { 
+      color: #1e3a8a; 
+      font-weight: 600; 
+      font-size: 1.2em;
+    }
+    .cm-header-4 { color: #334155; font-weight: 600; }
+    .cm-header-5 { color: #475569; font-weight: 600; }
+    .cm-header-6 { color: #64748b; font-weight: 600; }
+    
+    // 文本格式
+    .cm-strong { 
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .cm-em { 
+      font-style: italic;
+      color: #334155;
+    }
+    .cm-strikethrough { 
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    
+    // 链接
+    .cm-link { 
+      color: #2563eb;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .cm-url { 
+      color: #64748b;
+      font-size: 0.95em;
+    }
+    
+    // 引用
+    .cm-quote { 
+      color: #64748b; 
+      font-style: italic;
+      border-left: 3px solid #cbd5e1;
+      padding-left: 12px;
+      margin-left: -12px;
+    }
+    
+    // 列表
+    .cm-list { 
+      color: #2563eb;
+      font-weight: 500;
+    }
+    
+    // 分隔线
+    .cm-hr { 
+      color: #cbd5e1;
+    }
+    
+    // 代码
+    .cm-monospace,
+    .cm-code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #be185d;
+    }
+    
+    // 标记语法符号
+    .cm-formatting {
+      color: #94a3b8;
+    }
+  }
+}
+
+// Markdown 语法高亮 - 暗色主题
+[data-theme="dark"] {
+  .editor-container {
+    // 标题
+    .cm-header-1 { 
+      color: #93c5fd; 
+      font-weight: 700; 
+      font-size: 1.6em;
+      line-height: 1.4;
+    }
+    .cm-header-2 { 
+      color: #a5b4fc; 
+      font-weight: 600; 
+      font-size: 1.4em;
+      line-height: 1.4;
+    }
+    .cm-header-3 { 
+      color: #c4b5fd; 
+      font-weight: 600; 
+      font-size: 1.2em;
+    }
+    .cm-header-4 { color: #e2e8f0; font-weight: 600; }
+    .cm-header-5 { color: #cbd5e1; font-weight: 600; }
+    .cm-header-6 { color: #94a3b8; font-weight: 600; }
+    
+    // 文本格式
+    .cm-strong { 
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .cm-em { 
+      font-style: italic;
+      color: #cbd5e1;
+    }
+    .cm-strikethrough { 
+      text-decoration: line-through;
+      color: #64748b;
+    }
+    
+    // 链接
+    .cm-link { 
+      color: #60a5fa;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .cm-url { 
+      color: #64748b;
+      font-size: 0.95em;
+    }
+    
+    // 引用
+    .cm-quote { 
+      color: #94a3b8; 
+      font-style: italic;
+      border-left: 3px solid #475569;
+      padding-left: 12px;
+      margin-left: -12px;
+    }
+    
+    // 列表
+    .cm-list { 
+      color: #60a5fa;
+      font-weight: 500;
+    }
+    
+    // 分隔线
+    .cm-hr { 
+      color: #475569;
+    }
+    
+    // 代码
+    .cm-monospace,
+    .cm-code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #f472b6;
+    }
+    
+    // 标记语法符号
+    .cm-formatting {
+      color: #475569;
+    }
+  }
+}

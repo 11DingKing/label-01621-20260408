@@ -1,0 +1,65 @@
+.status-bar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  min-height: 26px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  border-top: none;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  user-select: none;
+  position: relative;
+  z-index: 100;
+  
+  // 顶部高光
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.status-left,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-item {
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  transition: all 0.15s;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.status-divider {
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 300;
+}
+
+// 修改状态指示
+.status-left .status-item:first-child {
+  background: rgba(255, 255, 255, 0.15);
+  font-weight: 500;
+}
+
+// 暗色主题保持一致
+[data-theme="dark"] {
+  .status-bar-container {
+    background: linear-gradient(90deg, #1e40af 0%, #6d28d9 100%);
+  }
+}

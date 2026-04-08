@@ -1,0 +1,130 @@
+.sidebar-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color-light);
+  position: relative;
+  
+  // 右边缘渐变阴影
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg,
+      transparent 0%,
+      var(--border-color) 10%,
+      var(--border-color) 90%,
+      transparent 100%
+    );
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border-color-light);
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+
+  .sidebar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    .anticon {
+      color: var(--primary-color);
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .sidebar-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+
+    .ant-btn {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      padding: 0;
+      color: var(--text-tertiary);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      .anticon {
+        font-size: 13px;
+      }
+      
+      &:hover {
+        color: var(--text-primary);
+        background: var(--bg-hover);
+        transform: scale(1.05);
+      }
+      
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+  }
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  
+  // 顶部渐变遮罩
+  &::before {
+    content: '';
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 8px;
+    background: linear-gradient(180deg, var(--bg-card) 0%, transparent 100%);
+    z-index: 1;
+    margin-bottom: -8px;
+    pointer-events: none;
+  }
+}
+
+// 暗色主题调整
+[data-theme="dark"] {
+  .sidebar-container {
+    &::after {
+      background: linear-gradient(180deg,
+        transparent 0%,
+        var(--border-color-light) 10%,
+        var(--border-color-light) 90%,
+        transparent 100%
+      );
+    }
+  }
+  
+  .sidebar-header {
+    background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+  }
+}

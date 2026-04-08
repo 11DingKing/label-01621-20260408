@@ -1,0 +1,249 @@
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  
+  // 细微的背景纹理
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 25% 25%, rgba(37, 99, 235, 0.02) 0%, transparent 50%),
+                      radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  // 工具栏固定高度，不被压缩
+  > .toolbar-container {
+    flex-shrink: 0;
+  }
+  
+  // 状态栏固定高度，不被压缩
+  > .status-bar-container {
+    flex-shrink: 0;
+  }
+}
+
+// macOS 标题栏占位
+.titlebar-placeholder {
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  -webkit-app-region: drag;
+  border-bottom: 1px solid var(--border-color-light);
+  position: relative;
+  
+  // 底部渐变
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--border-color) 20%,
+      var(--border-color) 80%,
+      transparent 100%
+    );
+  }
+}
+
+// 主体区域
+.main-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+// 侧边栏
+.sidebar {
+  flex-shrink: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
+  z-index: 10;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideInFromLeft 0.3s ease-out;
+}
+
+// 内容区域
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 400px;
+  background: var(--bg-card);
+  position: relative;
+}
+
+// 主内容区
+.content-main {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  animation: fadeIn 0.3s ease-out;
+  min-height: 0;
+}
+
+// 仅编辑器模式
+.content-editor-only {
+  height: 100%;
+  width: 100%;
+  animation: scaleIn 0.2s ease-out;
+}
+
+// 仅预览模式
+.content-preview-only {
+  height: 100%;
+  width: 100%;
+  animation: scaleIn 0.2s ease-out;
+}
+
+// 分屏模式
+.content-split {
+  display: flex;
+  height: 100%;
+  width: 100%;
+
+  .split-editor,
+  .split-preview {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    animation: fadeIn 0.25s ease-out;
+  }
+  
+  .split-editor {
+    // 右边缘阴影
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 12px;
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.03) 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+  }
+
+  .split-divider {
+    width: 5px;
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+    position: relative;
+    cursor: col-resize;
+    transition: background-color 0.15s;
+    
+    // 中心线
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: var(--border-color);
+      transform: translateX(-50%);
+    }
+    
+    // 拖拽把手指示器
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 3px;
+      height: 32px;
+      background: var(--border-color);
+      border-radius: 2px;
+      opacity: 0;
+      transition: opacity 0.15s, background-color 0.15s;
+    }
+    
+    &:hover {
+      background: var(--bg-hover);
+      
+      &::before {
+        background: var(--primary-color);
+      }
+      
+      &::after {
+        opacity: 1;
+        background: var(--primary-color);
+      }
+    }
+  }
+}
+
+// 暗色主题调整
+[data-theme="dark"] {
+  .main-layout {
+    &::before {
+      background-image: radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+    }
+  }
+  
+  .sidebar {
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  .content-split {
+    .split-editor::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.15) 100%);
+    }
+  }
+}
+
+// 动画关键帧（确保可用）
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

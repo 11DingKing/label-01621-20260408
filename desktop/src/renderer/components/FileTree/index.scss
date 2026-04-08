@@ -1,0 +1,180 @@
+.file-tree-container {
+  height: 100%;
+  overflow: auto;
+  padding: 4px 0 12px;
+
+  .file-tree {
+    background: transparent;
+
+    .ant-tree-treenode {
+      padding: 1px 10px;
+      width: 100%;
+      border-radius: 0;
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      &:hover {
+        background: var(--bg-hover);
+      }
+
+      &.ant-tree-treenode-selected {
+        background: var(--bg-active);
+        
+        .ant-tree-title {
+          color: var(--primary-color);
+          font-weight: 500;
+        }
+      }
+    }
+
+    .ant-tree-node-content-wrapper {
+      display: flex;
+      align-items: center;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 30px;
+
+      &:hover {
+        background-color: transparent;
+      }
+
+      &.ant-tree-node-selected {
+        background-color: transparent;
+      }
+    }
+
+    .ant-tree-iconEle {
+      display: flex;
+      align-items: center;
+      margin-right: 10px;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+      .anticon {
+        font-size: 16px;
+      }
+    }
+
+    .ant-tree-title {
+      font-size: 13px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 450;
+      letter-spacing: -0.01em;
+    }
+
+    .ant-tree-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 30px;
+      color: var(--text-tertiary);
+      transition: all 0.2s;
+      border-radius: 4px;
+      
+      &:hover {
+        color: var(--text-secondary);
+        background: var(--bg-hover);
+      }
+      
+      &.ant-tree-switcher-noop {
+        width: 22px;
+      }
+      
+      .ant-tree-switcher-icon {
+        font-size: 10px;
+      }
+    }
+
+    .ant-tree-indent-unit {
+      width: 18px;
+    }
+
+    // 文件夹图标 - 更现代的金色
+    .anticon-folder,
+    .anticon-folder-open {
+      color: #f59e0b;
+      filter: drop-shadow(0 1px 2px rgba(245, 158, 11, 0.2));
+      
+      &:hover {
+        color: #fbbf24;
+      }
+    }
+
+    // Markdown 文件图标 - 品牌蓝色
+    .anticon-file-markdown {
+      color: var(--primary-color);
+      filter: drop-shadow(0 1px 2px rgba(37, 99, 235, 0.15));
+    }
+
+    // 普通文件图标
+    .anticon-file-text {
+      color: var(--text-tertiary);
+    }
+    
+    // 展开动画
+    .ant-tree-treenode-motion {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+}
+
+.file-tree-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 12px;
+  
+  .ant-spin {
+    .ant-spin-dot-item {
+      background: var(--primary-color);
+    }
+  }
+}
+
+.file-tree-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  padding: 24px;
+  animation: fadeIn 0.3s ease-out;
+
+  .ant-empty-image {
+    height: 60px;
+    margin-bottom: 12px;
+    
+    svg {
+      height: 60px;
+      width: auto;
+    }
+  }
+
+  .ant-empty-description {
+    color: var(--text-tertiary);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.6;
+  }
+}
+
+// 暗色主题调整
+[data-theme="dark"] {
+  .file-tree-container {
+    .file-tree {
+      .anticon-folder,
+      .anticon-folder-open {
+        filter: drop-shadow(0 1px 3px rgba(245, 158, 11, 0.3));
+      }
+      
+      .anticon-file-markdown {
+        filter: drop-shadow(0 1px 3px rgba(59, 130, 246, 0.25));
+      }
+    }
+  }
+}

@@ -1,0 +1,558 @@
+.preview-container {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  background: var(--bg-card);
+  position: relative;
+
+  .preview-loading {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--bg-glass-strong);
+    backdrop-filter: blur(12px);
+    border-radius: 8px;
+    border: 1px solid var(--border-color-light);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+    font-size: 13px;
+    color: var(--text-secondary);
+    animation: fadeIn 0.2s ease-out;
+    
+    .anticon {
+      color: var(--primary-color);
+    }
+  }
+
+  .preview-content {
+    padding: 32px 40px 64px;
+    max-width: 860px;
+    margin: 0 auto;
+    animation: fadeInUp 0.3s ease-out;
+    transition: opacity 0.15s ease;
+    
+    &.rendering {
+      opacity: 0.6;
+    }
+  }
+
+  .preview-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 300px;
+    color: var(--text-tertiary);
+    font-size: 15px;
+    gap: 16px;
+    animation: fadeIn 0.4s ease-out;
+    
+    &::before {
+      content: '';
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    p {
+      margin: 0;
+      text-align: center;
+      line-height: 1.6;
+    }
+  }
+}
+
+// Markdown 内容样式 - 现代化排版
+.markdown-body {
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.8;
+  word-wrap: break-word;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+
+  // 标题 - 优雅的层级系统
+  h1, h2, h3, h4, h5, h6 {
+    margin-top: 2em;
+    margin-bottom: 1em;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    scroll-margin-top: 100px;
+    position: relative;
+
+    &:first-child {
+      margin-top: 0;
+    }
+    
+    // 标题悬停锚点指示器
+    &:hover::before {
+      content: '#';
+      position: absolute;
+      left: -1.5em;
+      color: var(--primary-color);
+      opacity: 0.5;
+      font-weight: 400;
+    }
+  }
+
+  h1 {
+    font-size: 2.25em;
+    padding-bottom: 0.4em;
+    border-bottom: 2px solid var(--border-color-light);
+    background: linear-gradient(90deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-size: 1.75em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color-light);
+  }
+
+  h3 {
+    font-size: 1.4em;
+    color: var(--text-primary);
+  }
+
+  h4 {
+    font-size: 1.15em;
+    color: var(--text-secondary);
+  }
+
+  h5 {
+    font-size: 1em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h6 {
+    font-size: 0.9em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  // 段落
+  p {
+    margin-top: 0;
+    margin-bottom: 1.25em;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // 链接 - 优雅的下划线效果
+  a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    background-image: linear-gradient(var(--primary-color), var(--primary-color));
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease-out, color 0.15s;
+    padding-bottom: 2px;
+
+    &:hover {
+      color: var(--primary-hover);
+      background-size: 100% 2px;
+    }
+  }
+
+  // 粗体 & 斜体
+  strong {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  em {
+    font-style: italic;
+    color: inherit;
+  }
+
+  // 删除线
+  del {
+    text-decoration: line-through;
+    text-decoration-color: var(--error-color);
+    color: var(--text-tertiary);
+  }
+
+  // 行内代码 - 精致的标签风格
+  .inline-code {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.875em;
+    padding: 0.2em 0.5em;
+    margin: 0 0.15em;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+    border: 1px solid var(--border-color-light);
+    border-radius: 6px;
+    color: #be185d;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  // 代码块 - 现代化设计
+  .code-block {
+    margin: 1.5em 0;
+    border-radius: 12px;
+    font-size: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color-light);
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary-gradient);
+    }
+    
+    pre {
+      margin: 0;
+      padding: 20px 24px !important;
+      background: var(--bg-secondary) !important;
+      border-radius: 0 0 12px 12px;
+      overflow-x: auto;
+      
+      &::-webkit-scrollbar {
+        height: 6px;
+      }
+      
+      &::-webkit-scrollbar-thumb {
+        background: var(--text-disabled);
+        border-radius: 3px;
+      }
+    }
+
+    code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  }
+
+  // 引用 - 优雅的侧边条
+  blockquote {
+    margin: 1.5em 0;
+    padding: 1em 1.5em;
+    border-left: 4px solid var(--primary-color);
+    background: linear-gradient(90deg, var(--bg-secondary) 0%, transparent 100%);
+    border-radius: 0 8px 8px 0;
+    color: var(--text-secondary);
+    font-style: italic;
+    position: relative;
+    
+    &::before {
+      content: '"';
+      position: absolute;
+      top: -8px;
+      left: 16px;
+      font-size: 48px;
+      color: var(--primary-color);
+      opacity: 0.2;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+    
+    // 嵌套引用
+    blockquote {
+      margin: 1em 0;
+      border-left-color: var(--accent-color);
+    }
+  }
+
+  // 列表 - 更好的间距和符号
+  ul, ol {
+    margin-top: 0;
+    margin-bottom: 1.25em;
+    padding-left: 1.75em;
+  }
+
+  ul {
+    list-style-type: none;
+    
+    > li {
+      position: relative;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        left: -1.25em;
+        top: 0.7em;
+        width: 6px;
+        height: 6px;
+        background: var(--primary-color);
+        border-radius: 50%;
+      }
+    }
+  }
+
+  ol {
+    list-style: none;
+    counter-reset: ol-counter;
+    
+    > li {
+      counter-increment: ol-counter;
+      position: relative;
+      
+      &::before {
+        content: counter(ol-counter) '.';
+        position: absolute;
+        left: -1.75em;
+        color: var(--primary-color);
+        font-weight: 600;
+        font-size: 0.9em;
+      }
+    }
+  }
+
+  li {
+    margin-bottom: 0.5em;
+    line-height: 1.7;
+
+    > p {
+      margin-bottom: 0.5em;
+    }
+
+    > ul, > ol {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+  }
+
+  // 任务列表 - 自定义复选框
+  .task-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    margin-left: -28px;
+    vertical-align: middle;
+    border: 2px solid var(--border-color-strong);
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s;
+    
+    &:checked {
+      background: var(--primary-gradient);
+      border-color: var(--primary-color);
+      
+      &::after {
+        content: '✓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  li:has(.task-checkbox) {
+    list-style: none;
+    padding-left: 28px;
+    
+    &::before {
+      display: none;
+    }
+  }
+
+  // 表格 - 现代化设计
+  table {
+    width: 100%;
+    margin: 1.5em 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    display: table;
+    border-radius: 10px;
+    border: 1px solid var(--border-color-light);
+    box-shadow: var(--shadow-sm);
+  }
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color-light);
+  }
+
+  th {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+    font-weight: 600;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  tr {
+    transition: background-color 0.15s;
+    
+    &:hover {
+      background-color: var(--bg-hover);
+    }
+    
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+
+  tr:nth-child(2n) {
+    background-color: var(--bg-secondary);
+    
+    &:hover {
+      background-color: var(--bg-hover);
+    }
+  }
+
+  // 分隔线 - 优雅的渐变
+  hr {
+    height: 0;
+    margin: 2.5em 0;
+    border: 0;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--border-color) 15%, 
+        var(--border-color) 85%, 
+        transparent 100%
+      );
+    }
+    
+    &::after {
+      content: '§';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg-card);
+      padding: 0 16px;
+      color: var(--text-disabled);
+      font-size: 14px;
+    }
+  }
+
+  // 图片 - 精美的阴影和圆角
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 1.5em auto;
+    display: block;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+    
+    &:hover {
+      transform: scale(1.01);
+      box-shadow: var(--shadow-xl);
+    }
+  }
+
+  // 脚注
+  .footnotes {
+    margin-top: 3em;
+    padding-top: 1.5em;
+    border-top: 2px solid var(--border-color-light);
+    font-size: 0.9em;
+    color: var(--text-secondary);
+
+    &::before {
+      content: '脚注';
+      display: block;
+      font-size: 0.75em;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+      margin-bottom: 1em;
+      font-weight: 600;
+    }
+
+    ol {
+      padding-left: 1.5em;
+    }
+  }
+  
+  // 键盘按键
+  kbd {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 0.85em;
+    font-family: inherit;
+    line-height: 1;
+    color: var(--text-secondary);
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-shadow: 0 2px 0 var(--border-color);
+    margin: 0 2px;
+  }
+}
+
+// 暗色主题特殊调整
+[data-theme="dark"] {
+  .markdown-body {
+    h1 {
+      background: linear-gradient(90deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .inline-code {
+      color: #f472b6;
+      background: var(--bg-secondary);
+      border-color: var(--border-color);
+    }
+    
+    .code-block {
+      box-shadow: var(--shadow-lg);
+    }
+    
+    img {
+      opacity: 0.95;
+      
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}
